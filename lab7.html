@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web lab 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    </header>
+    <main>
+        <input type="number" id="shapes_count" placeholder="Введите количество">
+        <div>
+            <button onclick="createNewShape('square')">Квадрат</button>
+            <button onclick="createNewShape('triangle')">Треугольник</button>
+            <button onclick="createNewShape('circle')">Круг</button>
+        </div>
+    </main>
+    <footer>
+    </footer>
+</body>
+</html>
+<script>
+    const input_count = document.getElementById("shapes_count");
+    var selectedShape = null;
+    function createNewShape(shapeName)
+    {
+        for(var i = 0; i < Math.abs(parseInt(input_count.value)); i++)
+        {
+            var newShape = document.createElement('div');
+            newShape.classList.add(shapeName);
+            var param = randomParam();
+            newShape.style.top = param.y;
+            newShape.style.left = param.x;
+            newShape.style.setProperty("--size", param.size)
+            
+            newShape.addEventListener('click', selectShape);
+            newShape.addEventListener('dblclick', deleteShape);
+            
+            document.body.appendChild(newShape);
+        }
+    }
+    function randomParam()
+    {
+        const maxX = 1000;
+        const maxY = 800;
+        const minY = 100;
+        return {
+            x:  Math.random()*maxX.toString() + "px",
+            y:  (Math.random()*maxY + minY).toString() + "px",
+            size: (Math.random()*130 + 40).toString() + "px"
+            }
+    }
+    var selectedShape = null;
+    function selectShape(e)
+    {
+        var shape = e.target;
+        if (selectedShape !== shape)
+                {
+                    if (selectedShape != null) selectedShape.classList.remove("selected");
+                    selectedShape = shape;
+                    selectedShape.classList.add("selected");
+                }
+    }
+    function deleteShape(e)
+    {
+        var shape = e.target;
+        if (selectedShape === shape) selectedShape = null;
+        shape.remove();
+    }
+</script>

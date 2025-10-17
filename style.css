@@ -1,0 +1,40 @@
+.triangle {
+    --color: rgb(101, 101, 255);
+    --size: 100px;
+    background: var(--color);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    width: calc(var(--size) * 1.2);
+    height:  calc(var(--size) * 0.7);
+    position: fixed;
+}
+
+.circle {
+    --color: #bae644;
+    --size: 100px;
+    width: var(--size);
+    height: var(--size);
+    background-color: var(--color);
+    border-radius: 50%;
+    opacity: 0.7;
+    position: fixed;
+}
+.square {
+    --color: #2ecc71;
+    --size: 100px;
+    width: var(--size);
+    height: var(--size);
+    background-color: var(--color);
+    opacity: 0.7;
+    position: fixed;
+}
+
+.selected
+{
+    --color: rgb(135, 235, 235);
+}
+
+button
+{
+    display: inline-block;
+    margin-top: 5px;
+}
